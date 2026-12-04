@@ -85,6 +85,15 @@ public class AirQuality extends BaseOperator {
         message.output("advice_code", adviceCode);
     }
 
+    /**
+     * The output is stamped with the processing time and combines inside and outside measurements, so the output
+     * of the corrected point cannot be addressed. A correction is ignored.
+     */
+    @Override
+    public void correct(Message message) {
+        System.out.println("Ignoring correction (output time is the processing time), deletion: " + message.isDeletion());
+    }
+
     @Override
     public Message configMessage(Message message) {
         for (Measurement measurement : measurements) {
